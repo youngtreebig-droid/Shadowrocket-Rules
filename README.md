@@ -34,7 +34,7 @@
 | 7 | 📧 邮件服务（境外 IMAP / POP3 / SMTP；`mail.icloud.com.cn` 直连，Gmail 走谷歌组） | 香港节点，可切换 |
 | 8 | （原 📹 油管视频，2026-11-13 起并入 🔍 谷歌与 Gemini；YouTube 规则集仍放在 `Google.list` 之前，否则 googlevideo.com 视频流会被截走） | 🔍 谷歌与 Gemini |
 | 9 | 🔍 谷歌与 Gemini（`Google.list` + VPSDance `google-ai.list`；Google 搜索、登录、自家统计与 Gemini / AI Studio / NotebookLM / Antigravity 等同走此组，出口一致） | 韩国节点 |
-| 10 | 🎵 TikTok（抖音国际版 / CapCut 等） | 日本节点 |
+| 10 | 🎵 TikTok（抖音国际版 / CapCut 等） | 韩国节点 |
 | 11 | 🎬 Netflix（blackmatrix7 `Netflix.list` + Netflix 自己的 AWS 地址；修正了上游的过宽规则，AWS 改走 🤖 AI 服务、OneTrust Cookie 弹窗改走 PROXY） | 香港节点 |
 | 12 | 🎧 Spotify（blackmatrix7 `Spotify.list`） | 香港节点 |
 | 13 | 🔞 日本AV（DMM / FANZA、S1、Moodyz 等片商） | 韩国节点（韩国入口，东京出口，与 🔍 谷歌与 Gemini 相同） |
@@ -42,13 +42,14 @@
 | 15 | 哔哩哔哩 | DIRECT（固定） |
 | 16 | 📲 电报消息、🐱 代码托管（GitHub、GitLab、Atlassian） | PROXY（固定） |
 | 17 | Ⓜ️ 微软服务 | 香港节点 |
-| 18 | 🏦 汇丰香港 / 香港银行 | DIRECT（固定） |
-| 19 | 🍎 苹果推送、🍏 苹果服务 | DIRECT（固定） |
-| 20 | 🇨🇳 国内域名（blackmatrix7 `ChinaMax_Domain`） | DIRECT（固定） |
-| 21 | 🌐 境外域名（blackmatrix7 `Global_Domain`、`GlobalMedia_Domain`） | PROXY（固定） |
-| 22 | 含 IP 的规则：国内 IP / 关键字（blackmatrix7 `ChinaMax`）→ DIRECT；境外 IP / 关键字（blackmatrix7 `Global`、`GlobalMedia`、Telegram 3 段补充 `IP-CIDR`）→ PROXY | 见左 |
-| 23 | GEOIP CN | DIRECT |
-| 24 | 🐟 漏网之鱼（所有列表都没匹配到的流量） | 香港节点 |
+| 18 | 🎮 游戏服务（Steam 下载 CDN 直连；Steam 商店 / 社区 / 联机、Rockstar / GTA V / RDR2、BattlEye、AS46555/AS202021 网段与线上 UDP 端口 6672 / 61455–61458） | 香港手动（JZ 香港 01 上海电信中转） |
+| 19 | 🏦 汇丰香港 / 香港银行 | DIRECT（固定） |
+| 20 | 🍎 苹果推送、🍏 苹果服务 | DIRECT（固定） |
+| 21 | 🇨🇳 国内域名（blackmatrix7 `ChinaMax_Domain`） | DIRECT（固定） |
+| 22 | 🌐 境外域名（blackmatrix7 `Global_Domain`、`GlobalMedia_Domain`） | PROXY（固定） |
+| 23 | 含 IP 的规则：国内 IP / 关键字（blackmatrix7 `ChinaMax`）→ DIRECT；境外 IP / 关键字（blackmatrix7 `Global`、`GlobalMedia`、Telegram 3 段补充 `IP-CIDR`）→ PROXY | 见左 |
+| 24 | GEOIP CN | DIRECT |
+| 25 | 🐟 漏网之鱼（所有列表都没匹配到的流量） | 香港节点 |
 
 规则从上往下匹配，命中即停。排序原则：
 - 精确、小范围的规则放前面，大而全的国内 / 境外列表放后面，避免大列表抢走需要单独分流的服务
@@ -72,15 +73,17 @@
 | 🎧 Spotify | 🇭🇰 香港节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
 | 🤖 AI 服务（含 Notion、AWS） | 🇰🇷 韩国节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
 | 🔍 谷歌与 Gemini | 🇰🇷 韩国节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
-| 🎵 TikTok | 🇯🇵 日本节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
+| 🎵 TikTok | 🇰🇷 韩国节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
 | 🔞 日本AV | 🇰🇷 韩国节点（韩国入口，东京出口） | PROXY、DIRECT、REJECT、节点选择、其他地区节点 |
 | 💋 missav | 🇭🇰 香港节点 | PROXY、DIRECT、REJECT、节点选择、其他地区节点 |
 | Ⓜ️ 微软服务 | 🇭🇰 香港节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
+| 🎮 游戏服务 | 🇭🇰 香港手动（JZ 香港 01 上海电信中转） | 香港节点、节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
 | 📶 测速服务 | PROXY（首页当前选中的节点） | 节点选择、DIRECT、REJECT、所有地区节点 |
 | 🐟 漏网之鱼 | 🇭🇰 香港节点 | PROXY、节点选择、DIRECT、REJECT、其他地区节点 |
 
 - 🚀 节点选择 默认 PROXY（即首页当前选中的节点）
 - 🇭🇰 香港节点 是自动测速组（url-test），只收录名字里带 `JZ` 的香港节点，每 10 分钟测一次延迟，自动用最快的节点；另一个节点快 50ms 以上才切换，避免来回跳。名字里没有 `JZ` 的香港节点不进任何地区组，只能在首页直接选
+- 🇭🇰 香港手动 是手动选择组（select），同样只收录名字里带 `JZ` 的香港节点，默认固定为 `JZ 香港 01 上海电信中转`，不做自动测速切换，适合游戏联机与需要稳定单出口的场景
 - 🔀 JZ 其他节点 是自动测速组（url-test），收录名字以 `JZ 其他` 开头的节点。这些节点共用上海入口，背后的落地机会变，所以每 60 秒测一次，自动用最快的节点，快 50ms 以上才切换。测速要经过落地机才准，Shadowrocket 设置里的「延迟测试方法」请选 `CONNECT`（`TCP` / `ICMP` 只测到上海入口）
 - 其他地区分组都是手动选择组（select），不测速、不做倍率过滤，可在组内改选。🇯🇵 日本节点 默认为 `aws-tokyo-vless`，🇰🇷 韩国节点 默认为 `tx-seoul-vless-443`；🇹🇼 台湾节点 / 🇸🇬 新加坡节点 / 🇺🇸 美国节点 / 🌏 亚洲其他节点 / 🌐 全球其他节点 默认是组内第一个节点；🇺🇸 美国节点 排除了不再使用的 `美国-166.0.26.50` 节点
 - 每个策略组都能直接选所有地区节点：🇭🇰 香港、🇹🇼 台湾、🇯🇵 日本、🇰🇷 韩国、🇸🇬 新加坡、🇺🇸 美国、🌏 亚洲其他、🌐 全球其他，以及 🔀 JZ 其他节点
@@ -120,6 +123,7 @@
 - Netflix 使用上游 RULE-SET：blackmatrix7 `Netflix.list`。它收录了 `us-west-2.amazonaws.com`（整个 AWS 美西区域）和 `cookielaw.org`、`onetrust.com`（OneTrust Cookie 弹窗，很多网站都在用），范围过大；`conf` 在它前面补了 Netflix 自己的 AWS 负载均衡地址（来源 v2fly `geosite:netflix`），再让 AWS 全部地址走 🤖 AI 服务、OneTrust 走 PROXY
 - 日本AV 全部是 `conf` 内的 `DOMAIN-SUFFIX` 规则：DMM / FANZA、duja、syukou-club、x-diablo 来自 mediacvg/ytnfst `jpav.list`（不再引用整份列表，因为它的 `DOMAIN-KEYWORD,dmm` 会把域名里带 dmm 的国内网站也带进日本AV 分组），以及手动补充的厂商（S1、Moodyz、IdeaPocket、SOD、Prestige、Faleno、Caribbeancom、Heyzo 等），来源：andyyippro/rule `JapanSites.list`、eric24lu/Surge `NSFW.list`、Travis0234/rules4mihomo `nsfw.list`；未包含聚合 / 盗版站
 - missav 使用上游 RULE-SET：sub-kek/shadowrocket-lists `shadowrocket/missav.list`；`javdb`、`javbus` 等聚合站仍为 `conf` 内的 `DOMAIN-SUFFIX` 规则
+- 🎮 游戏服务：先引用 blackmatrix7 `SteamCN.list` 固定 `DIRECT`（必须排在 `Steam.list` 前面，保证 Steam 游戏下载走国内 CDN 不耗代理流量），再将 blackmatrix7 `Steam.list`、`Rockstar.list`、Take-Two / BattlEye 补充域名、AS46555/AS202021 `IP-CIDR`（`no-resolve`）及 GTA Online / Red Dead Online 官方 UDP 端口（`6672`、`61455–61458`）统一指向 `🎮 游戏服务`（同时在 `always-real-ip` 补充 Steam 国内 CDN/CM 域名）
 
 ## Star History
 
