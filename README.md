@@ -42,7 +42,7 @@
 | 15 | 哔哩哔哩 | DIRECT（固定） |
 | 16 | 📲 电报消息、🐱 代码托管（GitHub、GitLab、Atlassian） | PROXY（固定） |
 | 17 | Ⓜ️ 微软服务 | 香港节点 |
-| 18 | 🎮 游戏服务（Steam 下载 CDN 直连；Steam 商店 / 社区 / 联机、Rockstar / GTA V / RDR2、BattlEye、AS46555/AS202021 网段与线上 UDP 端口 6672 / 61455–61458） | 香港手动（JZ 香港 01 上海电信中转） |
+| 18 | 🎮 游戏服务（Steam 下载 CDN 后缀直连 + `SteamCN`；Steam 商店 / 社区 / 联机、Rockstar / GTA V / RDR2、Take-Two / 2K / ArkoseLabs、BattlEye、AS46555/AS202021 网段与线上 UDP 端口 6672 / 61455–61458） | 🎮 游戏节点（默认 `tx-seoul-hy2`） |
 | 19 | 🏦 汇丰香港 / 香港银行 | DIRECT（固定） |
 | 20 | 🍎 苹果推送、🍏 苹果服务 | DIRECT（固定） |
 | 21 | 🇨🇳 国内域名（blackmatrix7 `ChinaMax_Domain`） | DIRECT（固定） |
@@ -77,7 +77,7 @@
 | 🔞 日本AV | 🇰🇷 韩国节点（韩国入口，东京出口） | PROXY、DIRECT、REJECT、节点选择、其他地区节点 |
 | 💋 missav | 🇭🇰 香港节点 | PROXY、DIRECT、REJECT、节点选择、其他地区节点 |
 | Ⓜ️ 微软服务 | 🇭🇰 香港节点 | 节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
-| 🎮 游戏服务 | 🇭🇰 香港手动（JZ 香港 01 上海电信中转） | 香港节点、节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
+| 🎮 游戏服务 | 🎮 游戏节点（默认 `tx-seoul-hy2`） | 韩国节点、香港手动、香港节点、节点选择、PROXY、DIRECT、REJECT、其他地区节点 |
 | 📶 测速服务 | PROXY（首页当前选中的节点） | 节点选择、DIRECT、REJECT、所有地区节点 |
 | 🐟 漏网之鱼 | 🇭🇰 香港节点 | PROXY、节点选择、DIRECT、REJECT、其他地区节点 |
 
@@ -123,7 +123,7 @@
 - Netflix 使用上游 RULE-SET：blackmatrix7 `Netflix.list`。它收录了 `us-west-2.amazonaws.com`（整个 AWS 美西区域）和 `cookielaw.org`、`onetrust.com`（OneTrust Cookie 弹窗，很多网站都在用），范围过大；`conf` 在它前面补了 Netflix 自己的 AWS 负载均衡地址（来源 v2fly `geosite:netflix`），再让 AWS 全部地址走 🤖 AI 服务、OneTrust 走 PROXY
 - 日本AV 全部是 `conf` 内的 `DOMAIN-SUFFIX` 规则：DMM / FANZA、duja、syukou-club、x-diablo 来自 mediacvg/ytnfst `jpav.list`（不再引用整份列表，因为它的 `DOMAIN-KEYWORD,dmm` 会把域名里带 dmm 的国内网站也带进日本AV 分组），以及手动补充的厂商（S1、Moodyz、IdeaPocket、SOD、Prestige、Faleno、Caribbeancom、Heyzo 等），来源：andyyippro/rule `JapanSites.list`、eric24lu/Surge `NSFW.list`、Travis0234/rules4mihomo `nsfw.list`；未包含聚合 / 盗版站
 - missav 使用上游 RULE-SET：sub-kek/shadowrocket-lists `shadowrocket/missav.list`；`javdb`、`javbus` 等聚合站仍为 `conf` 内的 `DOMAIN-SUFFIX` 规则
-- 🎮 游戏服务：先引用 blackmatrix7 `SteamCN.list` 固定 `DIRECT`（必须排在 `Steam.list` 前面，保证 Steam 游戏下载走国内 CDN 不耗代理流量），再将 blackmatrix7 `Steam.list`、`Rockstar.list`、Take-Two / BattlEye 补充域名、AS46555/AS202021 `IP-CIDR`（`no-resolve`）及 GTA Online / Red Dead Online 官方 UDP 端口（`6672`、`61455–61458`）统一指向 `🎮 游戏服务`（同时在 `always-real-ip` 补充 Steam 国内 CDN/CM 域名）
+- 🎮 游戏服务：在 `SteamCN.list` 前补充 Steam 国内下载 CDN 的 `DOMAIN-SUFFIX` 直连规则（修正上游精确 `DOMAIN` 匹配漏掉 `media.st.dl.eccdnx.com` 等子域名的问题），再将 blackmatrix7 `Steam.list`、`Rockstar.list`、`rockstargames` 关键字、`rockstargames-api.arkoselabs.com`、Take-Two / 2K / BattlEye 补充域名、AS46555/AS202021 `IP-CIDR`（`no-resolve`）及 GTA Online / Red Dead Online 官方 UDP 端口（`6672`、`61455–61458`）统一指向 `🎮 游戏服务`（默认走支持 UDP 的 `🎮 游戏节点` → `tx-seoul-hy2`，并在 `always-real-ip` 补充 Steam 国内 CDN 与 STUN 域名）
 
 ## Star History
 
