@@ -40,7 +40,7 @@
 | 13 | 🔞 日本AV（DMM / FANZA、S1、Moodyz 等片商） | 韩国节点（韩国入口，东京出口，与 🔍 谷歌与 Gemini 相同） |
 | 14 | 💋 missav（missav 及 JAV 聚合 / 在线观看站） | 香港节点 |
 | 15 | 哔哩哔哩 | DIRECT（固定） |
-| 16 | 📲 电报消息、🐱 代码托管（GitHub、GitLab、Atlassian） | PROXY（固定） |
+| 16 | 📲 电报消息、📱 Meta（Instagram / Facebook / Threads / WhatsApp / Messenger / Oculus，含 AS32934/AS63293 网段）、🐱 代码托管（GitHub、GitLab、Atlassian） | PROXY（固定） |
 | 17 | Ⓜ️ 微软服务 | 香港节点 |
 | 18 | 🎮 游戏服务（Steam 下载 CDN 后缀直连 + `SteamCN`；Steam 商店 / 社区 / 联机、Rockstar / GTA V / RDR2、Take-Two / 2K / ArkoseLabs、BattlEye、AS46555/AS202021 网段与线上 UDP 端口 6672 / 61455–61458） | 🎮 游戏节点（默认 `tx-seoul-hy2`） |
 | 19 | 🏦 汇丰香港 / 香港银行 | DIRECT（固定） |
@@ -124,6 +124,7 @@
 - 日本AV 全部是 `conf` 内的 `DOMAIN-SUFFIX` 规则：DMM / FANZA、duja、syukou-club、x-diablo 来自 mediacvg/ytnfst `jpav.list`（不再引用整份列表，因为它的 `DOMAIN-KEYWORD,dmm` 会把域名里带 dmm 的国内网站也带进日本AV 分组），以及手动补充的厂商（S1、Moodyz、IdeaPocket、SOD、Prestige、Faleno、Caribbeancom、Heyzo 等），来源：andyyippro/rule `JapanSites.list`、eric24lu/Surge `NSFW.list`、Travis0234/rules4mihomo `nsfw.list`；未包含聚合 / 盗版站
 - missav 使用上游 RULE-SET：sub-kek/shadowrocket-lists `shadowrocket/missav.list`；`javdb`、`javbus` 等聚合站仍为 `conf` 内的 `DOMAIN-SUFFIX` 规则
 - 🎮 游戏服务：在 `SteamCN.list` 前补充 Steam 国内下载 CDN 的 `DOMAIN-SUFFIX` 直连规则（修正上游精确 `DOMAIN` 匹配漏掉 `media.st.dl.eccdnx.com` 等子域名的问题），再将 blackmatrix7 `Steam.list`、`Rockstar.list`、`rockstargames` 关键字、`rockstargames-api.arkoselabs.com`、Take-Two / 2K / BattlEye 补充域名、AS46555/AS202021 `IP-CIDR`（`no-resolve`）及 GTA Online / Red Dead Online 官方 UDP 端口（`6672`、`61455–61458`）统一指向 `🎮 游戏服务`（默认走支持 UDP 的 `🎮 游戏节点` → `tx-seoul-hy2`，并在 `always-real-ip` 补充 Steam 国内 CDN 与 STUN 域名）
+- 📱 Meta：使用 [ddranic/ios-proxy-rules](https://github.com/ddranic/ios-proxy-rules) 每日转换的 `geosite/shadowrocket/meta.list`（覆盖 Instagram / Facebook / Threads / WhatsApp / Messenger / Oculus 域名）+ `instagr.am`、`whatsapp.biz`、`fb.audio`、`metastatus.com` + Meta AS32934/AS63293 `IP-CIDR`（21 段，均带 `no-resolve`），放在 `🤖 AI 服务` 之后、`ChinaMax` / `Global` 之前统一走 `PROXY`，确保 `meta.ai` / `ai.meta.com` 仍留在 `🤖 AI 服务`
 
 ## Star History
 
